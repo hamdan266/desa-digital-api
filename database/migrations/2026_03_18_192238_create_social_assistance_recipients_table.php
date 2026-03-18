@@ -12,7 +12,23 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('social_assistance_recipients', function (Blueprint $table) {
-            $table->id();
+            $table->uuid('id')->primary();
+
+            $table->uuid('social_assistance_id');
+            $table->foreign('social_assistance_id')->references('id')->on('social_assistances');
+
+
+            $table->uuid('head_of_family_id');
+            $table->foreign('head_of_family_id')->references('id')->on('head_of_families');
+
+            $table->decimal('amount', 10, 2); //jumlah bantuan sosial yang diterima
+            $table->longText('reason'); //alasan penerima bantuan sosial (misalnya alasan membutuhkan bantuan sosial, kondisi ekonomi, dll)
+            $table->enum('bank', ['bri', 'bni', 'bca', 'mandiri']); //bank penerima bantuan sosial
+            $table->integer('account_number'); //nomor rekening penerima bantuan sosial
+            $table->string('proof'); //bukti penerima bantuan sosial (misalnya foto penerimaan, bukti tf/cash atau bukti lainnya)
+            $table->enum('status', ['pending', 'approved', 'rejected'])->default('pending'); //status penerima bantuan sosial
+
+            $table->softDeletes();
             $table->timestamps();
         });
     }
