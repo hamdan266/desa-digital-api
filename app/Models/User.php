@@ -33,12 +33,12 @@ class User extends Authenticatable
         ];
     }
 
-    //   public function scopeSearch($query, $search){
-    //     return $query->where('nama', 'like', '%' . $search . '%')
-    //         ->orWhere('email', 'like', '%' . $search . '%');
-    // }
+    public function scopeSearch($query, $search){
+        return $query->where('nama', 'like', '%' . $search . '%')
+            ->orWhere('email', 'like', '%' . $search . '%');
+    }
 
-   public function headOfFamily()
+    public function headOfFamily()
     {
         return $this->hasOne(HeadOfFamily::class);
     }
@@ -46,5 +46,10 @@ class User extends Authenticatable
     public function familyMember()
     {
         return $this->hasOne(FamilyMember::class);
+    }
+
+    public function developmentApplicants()
+    {
+        return $this->hasMany(DevelopmentApplicant::class);
     }
 }
